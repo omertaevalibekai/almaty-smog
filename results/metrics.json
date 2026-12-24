@@ -61,21 +61,21 @@
       },
       "model_forecast": {
         "n_days": 625,
-        "mae": 6.8,
+        "mae": 6.9,
         "dirty_days": 58,
         "dirty_caught": 49,
-        "false_alarms": 27,
+        "false_alarms": 30,
         "recall": 0.84,
-        "precision": 0.64
+        "precision": 0.62
       },
       "model_era5": {
         "n_days": 625,
         "mae": 7.5,
         "dirty_days": 58,
-        "dirty_caught": 50,
-        "false_alarms": 39,
-        "recall": 0.86,
-        "precision": 0.56
+        "dirty_caught": 49,
+        "false_alarms": 37,
+        "recall": 0.84,
+        "precision": 0.57
       }
     },
     "mae_minus_persistence_95ci": {
@@ -100,11 +100,11 @@
         0.24
       ],
       "model_forecast": [
-        -2.22,
-        -0.74
+        -2.11,
+        -0.68
       ],
       "model_era5": [
-        -1.37,
+        -1.35,
         -0.06
       ]
     },
@@ -180,21 +180,21 @@
       },
       "model_forecast": {
         "n_days": 297,
-        "mae": 8.3,
+        "mae": 8.4,
         "dirty_days": 22,
-        "dirty_caught": 19,
-        "false_alarms": 14,
-        "recall": 0.86,
-        "precision": 0.58
+        "dirty_caught": 20,
+        "false_alarms": 16,
+        "recall": 0.91,
+        "precision": 0.56
       },
       "model_era5": {
         "n_days": 297,
-        "mae": 9.7,
+        "mae": 9.9,
         "dirty_days": 22,
         "dirty_caught": 20,
-        "false_alarms": 26,
+        "false_alarms": 23,
         "recall": 0.91,
-        "precision": 0.43
+        "precision": 0.47
       }
     },
     "mae_minus_persistence_95ci": {
@@ -219,12 +219,12 @@
         2.12
       ],
       "model_forecast": [
-        -1.43,
-        1.52
+        -1.31,
+        1.68
       ],
       "model_era5": [
-        0.42,
-        2.89
+        0.62,
+        3.07
       ]
     },
     "cams_rank_corr_test": 0.57,
@@ -299,20 +299,20 @@
       },
       "model_forecast": {
         "n_days": 346,
-        "mae": 13.8,
+        "mae": 14.0,
         "dirty_days": 71,
-        "dirty_caught": 52,
-        "false_alarms": 29,
-        "recall": 0.73,
-        "precision": 0.64
+        "dirty_caught": 51,
+        "false_alarms": 30,
+        "recall": 0.72,
+        "precision": 0.63
       },
       "model_era5": {
         "n_days": 346,
         "mae": 12.6,
         "dirty_days": 71,
-        "dirty_caught": 46,
+        "dirty_caught": 44,
         "false_alarms": 15,
-        "recall": 0.65,
+        "recall": 0.62,
         "precision": 0.75
       }
     },
@@ -338,12 +338,12 @@
         0.41
       ],
       "model_forecast": [
-        -2.74,
-        0.15
+        -2.55,
+        0.34
       ],
       "model_era5": [
-        -4.02,
-        -1.0
+        -3.93,
+        -0.97
       ]
     },
     "cams_rank_corr_test": 0.68,

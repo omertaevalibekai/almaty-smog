@@ -58,6 +58,10 @@ def weather_daily(city, city_file, mountain_file):
                 on="time", how="left")
     w["inversion"] = w["t_mountain"] - w["temperature_2m"]
     d = daily(city, w.drop(columns=["t_mountain"]), min_hours=0)
+    # Precipitation and snowfall are amounts: the daily value is the sum, not the mean
+    for c in ["precipitation", "snowfall"]:
+        if c in w:
+            d[c] = daily(city, w[["time", c]], "sum", 0)[c]
     d["inversion_max"] = daily(city, w[["time", "inversion"]], "max", 0)["inversion"]
     return d
 
