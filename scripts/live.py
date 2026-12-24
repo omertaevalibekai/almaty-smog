@@ -14,6 +14,7 @@ import html
 import json
 import os
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 
 import numpy as np
@@ -62,10 +63,24 @@ def calibrate(city, value, day):
     return float(apply_quantile_map(table, np.array([value]), np.array([day.month]))[0])
 
 
+_last_call = [0.0]
+MAX_SENSORS = 15  # per city and day; the free OpenAQ tier allows ~60 requests a minute
+
+
 def openaq_get(path, key, **params):
-    r = requests.get(f"{OPENAQ}{path}", headers={"X-API-Key": key}, params=params, timeout=60)
-    r.raise_for_status()
-    return r.json()["results"]
+    """GET with a pause between calls and a retry after HTTP 429 (rate limit)."""
+    for attempt in range(4):
+        wait = 1.1 - (time.monotonic() - _last_call[0])
+        if wait > 0:
+            time.sleep(wait)
+        _last_call[0] = time.monotonic()
+        r = requests.get(f"{OPENAQ}{path}", headers={"X-API-Key": key}, params=params, timeout=60)
+        if r.status_code == 429 and attempt < 3:
+            reset = r.headers.get("x-ratelimit-reset", "")
+            time.sleep(min(int(reset) if reset.isdigit() else 30, 90) + 1)
+            continue
+        r.raise_for_status()
+        return r.json()["results"]
 
 
 def observed_daily(city, cfg, day, key):
@@ -74,21 +89,27 @@ def observed_daily(city, cfg, day, key):
                       radius=15000, parameters_id=2, limit=100)
     start = pd.Timestamp(day) - pd.Timedelta(hours=7)
     end = pd.Timestamp(day) + pd.Timedelta(hours=31)
+    # Only stations that reported after the start of the day, nearest first
+    def last_seen(loc):
+        last = (loc.get("datetimeLast") or {}).get("utc")
+        return pd.Timestamp(last).tz_convert(None) if last else None
+
+    alive = [loc for loc in locs if last_seen(loc) is not None and last_seen(loc) >= start]
+    alive.sort(key=lambda loc: loc.get("distance") or 0)
+    sensors = [s for loc in alive for s in loc.get("sensors", [])
+               if s.get("parameter", {}).get("name") == "pm25"][:MAX_SENSORS]
     means = []
-    for loc in locs:
-        for s in loc.get("sensors", []):
-            if s.get("parameter", {}).get("name") != "pm25":
-                continue
-            rows = openaq_get(f"/sensors/{s['id']}/hours", key, limit=100,
-                              datetime_from=start.isoformat() + "Z", datetime_to=end.isoformat() + "Z")
-            if not rows:
-                continue
-            t = pd.to_datetime([r["period"]["datetimeFrom"]["utc"] for r in rows], utc=True).tz_localize(None)
-            df = pd.DataFrame({"time": t, "v": [r["value"] for r in rows]})
-            df = df[(df["v"] >= 0) & (df["v"] < 1000)]
-            df = df[to_local(city, df["time"]).dt.date == day]
-            if len(df) >= 18:
-                means.append(float(df["v"].mean()))
+    for s in sensors:
+        rows = openaq_get(f"/sensors/{s['id']}/hours", key, limit=100,
+                          datetime_from=start.isoformat() + "Z", datetime_to=end.isoformat() + "Z")
+        if not rows:
+            continue
+        t = pd.to_datetime([r["period"]["datetimeFrom"]["utc"] for r in rows], utc=True).tz_localize(None)
+        df = pd.DataFrame({"time": t, "v": [r["value"] for r in rows]})
+        df = df[(df["v"] >= 0) & (df["v"] < 1000)]
+        df = df[to_local(city, df["time"]).dt.date == day]
+        if len(df) >= 18:
+            means.append(float(df["v"].mean()))
     if not means:
         return None, 0
     return float(np.median(means)), len(means)
@@ -192,7 +213,7 @@ def selftest():
         except requests.HTTPError as e:
             print(f"{c}: HTTP error {e.response.status_code}")
             continue
-        print(f"{c} {day}: {len(locs)} PM2.5 locations within 15 km, "
+        print(f"{c} {day}: {len(locs)} PM2.5 locations within 15 km ({sum(1 for l in locs if (l.get('datetimeLast') or {}).get('utc', '') >= str(day))} alive), "
               f"{n} with a full day, median daily mean = {v if v is None else round(v, 1)}")
         ok += v is not None
     print(f"cities with an observation: {ok}/{len(CITIES)}")
