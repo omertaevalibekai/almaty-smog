@@ -2,8 +2,8 @@
   "almaty": {
     "n_train": 276,
     "n_test": 155,
-    "wet_days_train": 61,
-    "wet_minus_dry_pct_train": -50.4,
+    "wet_days_train": 60,
+    "wet_minus_dry_pct_train": -50.8,
     "placebo_last_year_pct_train": 0.8,
     "wet_minus_dry_pct_test": -54.1,
     "success_train": true,

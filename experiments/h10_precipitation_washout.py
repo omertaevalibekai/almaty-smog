@@ -50,11 +50,9 @@ def main():
         df = build(pm, era5, fc, cams)
         today_t = era5["temperature_2m"].reindex(df.index).values
         df["dtemp"] = df["era5_temperature_2m"] - today_t
-        # scripts/evaluate.py averages hourly values per day; precipitation needs
-        # the daily sum, and ERA5 has all 24 hours, so sum = mean * 24.
-        df["precip_mm"] = df["era5_precipitation"] * 24
+        df["precip_mm"] = df["era5_precipitation"]  # daily sum, mm
         df["precip_last_year"] = era5["precipitation"].reindex(
-            df.index + pd.Timedelta(days=1) - pd.DateOffset(years=1)).values * 24
+            df.index + pd.Timedelta(days=1) - pd.DateOffset(years=1)).values
         df = df[df["tomorrow_month"].isin([11, 12, 1, 2])]
         df = df[(df["target"] > 0) & (df["pm_today"] > 0)].dropna(subset=["dtemp", "precip_mm"])
         df["log_change"] = np.log(df["target"] / df["pm_today"])
