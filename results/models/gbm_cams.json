@@ -1,0 +1,58 @@
+{
+  "name": "gbm_cams",
+  "description": "Градиентный бустинг: замеры до сегодня + календарь + CAMS на завтра",
+  "oracle": false,
+  "file": "gbm_cams.py",
+  "file_sha256": "587dd82a23f8b387",
+  "benchmark_version": "1.0",
+  "smogbench_version": "1.0.0",
+  "data_manifest_sha256": "3b25b4608954eb58",
+  "cities": {
+    "almaty": {
+      "n_days": 625,
+      "mae": 7.69,
+      "dirty_days": 58,
+      "dirty_caught": 27,
+      "false_alarms": 23,
+      "recall": 0.466,
+      "precision": 0.54,
+      "skill_vs_persistence": 0.066,
+      "mae_minus_persistence_95ci": [
+        -1.28,
+        0.24
+      ],
+      "test_period": "2024-02-05 .. 2025-11-12"
+    },
+    "bishkek": {
+      "n_days": 297,
+      "mae": 9.42,
+      "dirty_days": 22,
+      "dirty_caught": 13,
+      "false_alarms": 7,
+      "recall": 0.591,
+      "precision": 0.65,
+      "skill_vs_persistence": -0.16,
+      "mae_minus_persistence_95ci": [
+        0.5,
+        2.12
+      ],
+      "test_period": "2024-02-05 .. 2025-03-03"
+    },
+    "tashkent": {
+      "n_days": 346,
+      "mae": 14.13,
+      "dirty_days": 71,
+      "dirty_caught": 44,
+      "false_alarms": 18,
+      "recall": 0.62,
+      "precision": 0.71,
+      "skill_vs_persistence": 0.062,
+      "mae_minus_persistence_95ci": [
+        -2.36,
+        0.41
+      ],
+      "test_period": "2024-02-05 .. 2025-02-24"
+    }
+  },
+  "mean_skill": -0.011
+}

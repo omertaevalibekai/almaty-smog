@@ -1,0 +1,58 @@
+{
+  "name": "cams_calibrated",
+  "description": "CAMS, откалиброванный по замерам (quantile mapping, скользящее окно 365 дней)",
+  "oracle": false,
+  "file": "cams_calibrated.py",
+  "file_sha256": "7cd9a2c27342d29f",
+  "benchmark_version": "1.0",
+  "smogbench_version": "1.0.0",
+  "data_manifest_sha256": "3b25b4608954eb58",
+  "cities": {
+    "almaty": {
+      "n_days": 625,
+      "mae": 10.56,
+      "dirty_days": 58,
+      "dirty_caught": 45,
+      "false_alarms": 47,
+      "recall": 0.776,
+      "precision": 0.489,
+      "skill_vs_persistence": -0.282,
+      "mae_minus_persistence_95ci": [
+        0.63,
+        4.14
+      ],
+      "test_period": "2024-02-05 .. 2025-11-12"
+    },
+    "bishkek": {
+      "n_days": 297,
+      "mae": 18.4,
+      "dirty_days": 22,
+      "dirty_caught": 13,
+      "false_alarms": 35,
+      "recall": 0.591,
+      "precision": 0.271,
+      "skill_vs_persistence": -1.266,
+      "mae_minus_persistence_95ci": [
+        6.2,
+        15.09
+      ],
+      "test_period": "2024-02-05 .. 2025-03-03"
+    },
+    "tashkent": {
+      "n_days": 346,
+      "mae": 23.08,
+      "dirty_days": 71,
+      "dirty_caught": 59,
+      "false_alarms": 42,
+      "recall": 0.831,
+      "precision": 0.584,
+      "skill_vs_persistence": -0.533,
+      "mae_minus_persistence_95ci": [
+        3.1,
+        14.0
+      ],
+      "test_period": "2024-02-05 .. 2025-02-24"
+    }
+  },
+  "mean_skill": -0.694
+}

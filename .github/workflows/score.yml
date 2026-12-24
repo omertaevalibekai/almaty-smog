@@ -1,0 +1,50 @@
+# Runs the code of a pull request (models/, experiments/) on the frozen data and
+# writes a report. Runs with a read-only token and no secrets: the PR comment is
+# posted by comment.yml, which never executes PR code.
+name: score
+
+on:
+  pull_request:
+    paths: ["models/**", "experiments/**", "src/**", "results/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+      - run: pip install -r requirements-lock.txt && pip install -e . --no-deps
+      - uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: smogbench-data-v1
+      - name: Data
+        run: |
+          [ -f data/raw/manifest.json ] || smogbench download-data
+          smogbench verify-data
+      - name: Score the pull request
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: bash ci/score_pr.sh
+      - name: Summary
+        if: always()
+        run: '[ -f report/report.md ] && cat report/report.md >> "$GITHUB_STEP_SUMMARY" || true'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smogbench-report
+          path: report/
+          retention-days: 7
+      - name: Fail if results do not reproduce
+        run: '[ ! -f report/failed ]'

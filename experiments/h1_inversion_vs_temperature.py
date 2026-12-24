@@ -15,16 +15,16 @@ Preregistered before looking at any numbers:
 
 Run: python experiments/h1_inversion_vs_temperature.py
 """
+
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from cities import CITIES  # noqa: E402
-from evaluate import TEST_FROM, build, load  # noqa: E402
+from smogbench.config import CITIES, TEST_FROM
+from smogbench.data import load
+from smogbench.features import build
 
 OUT = Path(__file__).with_suffix(".json")
 
@@ -56,12 +56,17 @@ def main():
         edges = np.quantile(train["era5_temperature_2m"], [0.2, 0.4, 0.6, 0.8])
         mid = train.index[len(train) // 2]
         r = {
-            "n_train": len(train), "n_test": len(test),
+            "n_train": len(train),
+            "n_test": len(test),
             "rho_level_train": within_bins_rho(train, edges, "era5_inversion_max", "target"),
             "rho_change_train": within_bins_rho(train, edges, "era5_inversion_max", "log_change"),
             "rho_level_train_shuffled": within_bins_rho(train, edges, "era5_inversion_max", "target", shuffle=True),
-            "rho_level_train_first_half": within_bins_rho(train[train.index < mid], edges, "era5_inversion_max", "target"),
-            "rho_level_train_second_half": within_bins_rho(train[train.index >= mid], edges, "era5_inversion_max", "target"),
+            "rho_level_train_first_half": within_bins_rho(
+                train[train.index < mid], edges, "era5_inversion_max", "target"
+            ),
+            "rho_level_train_second_half": within_bins_rho(
+                train[train.index >= mid], edges, "era5_inversion_max", "target"
+            ),
             "rho_level_test": within_bins_rho(test, edges, "era5_inversion_max", "target"),
             "rho_change_test": within_bins_rho(test, edges, "era5_inversion_max", "log_change"),
         }

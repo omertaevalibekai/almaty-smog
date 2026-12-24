@@ -14,16 +14,16 @@ Preregistered before looking at any numbers:
 
 Run: python experiments/h10_precipitation_washout.py
 """
+
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from cities import CITIES  # noqa: E402
-from evaluate import TEST_FROM, build, load  # noqa: E402
+from smogbench.config import CITIES, TEST_FROM
+from smogbench.data import load
+from smogbench.features import build
 
 OUT = Path(__file__).with_suffix(".json")
 
@@ -51,19 +51,22 @@ def main():
         today_t = era5["temperature_2m"].reindex(df.index).values
         df["dtemp"] = df["era5_temperature_2m"] - today_t
         df["precip_mm"] = df["era5_precipitation"]  # daily sum, mm
-        df["precip_last_year"] = era5["precipitation"].reindex(
-            df.index + pd.Timedelta(days=1) - pd.DateOffset(years=1)).values
+        df["precip_last_year"] = (
+            era5["precipitation"].reindex(df.index + pd.Timedelta(days=1) - pd.DateOffset(years=1)).values
+        )
         df = df[df["tomorrow_month"].isin([11, 12, 1, 2])]
         df = df[(df["target"] > 0) & (df["pm_today"] > 0)].dropna(subset=["dtemp", "precip_mm"])
         df["log_change"] = np.log(df["target"] / df["pm_today"])
         train, test = df[df.index < TEST_FROM], df[df.index >= TEST_FROM]
         edges = np.quantile(train["dtemp"], [0.2, 0.4, 0.6, 0.8])
         r = {
-            "n_train": len(train), "n_test": len(test),
+            "n_train": len(train),
+            "n_test": len(test),
             "wet_days_train": int((train["precip_mm"] >= 1).sum()),
             "wet_minus_dry_pct_train": wet_minus_dry(train, edges, "precip_mm"),
-            "placebo_last_year_pct_train": wet_minus_dry(train.dropna(subset=["precip_last_year"]),
-                                                         edges, "precip_last_year"),
+            "placebo_last_year_pct_train": wet_minus_dry(
+                train.dropna(subset=["precip_last_year"]), edges, "precip_last_year"
+            ),
             "wet_minus_dry_pct_test": wet_minus_dry(test, edges, "precip_mm"),
         }
         r["success_train"] = r["wet_minus_dry_pct_train"] is not None and r["wet_minus_dry_pct_train"] <= -15

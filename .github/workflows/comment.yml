@@ -1,0 +1,40 @@
+# Posts the report produced by score.yml as a PR comment. Never checks out or runs
+# PR code, so it is safe to give it write access to pull requests.
+name: comment
+
+on:
+  workflow_run:
+    workflows: [score]
+    types: [completed]
+
+permissions:
+  pull-requests: write
+  actions: read
+
+jobs:
+  comment:
+    if: github.event.workflow_run.event == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: smogbench-report
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          path: report
+      - name: Post or update the comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+        run: |
+          pr=$(tr -cd '0-9' < report/pr_number)
+          [ -n "$pr" ] || { echo "no PR number"; exit 1; }
+          { echo "<!-- smogbench-report -->"; head -c 60000 report/report.md; echo; echo "[Лог запуска]($RUN_URL)"; } > body.md
+          id=$(gh api "repos/$REPO/issues/$pr/comments" --paginate \
+                 --jq '.[] | select(.body | startswith("<!-- smogbench-report -->")) | .id' | head -1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$id" -F body=@body.md > /dev/null
+          else
+            gh api "repos/$REPO/issues/$pr/comments" -F body=@body.md > /dev/null
+          fi

@@ -3,3 +3,7 @@ __pycache__/
 data/raw/
 POST_DRAFT.md
 linkedin/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/

@@ -14,16 +14,16 @@ Preregistered before looking at any numbers:
 
 Run: python experiments/h7_weekend_effect.py
 """
+
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from cities import CITIES  # noqa: E402
-from evaluate import TEST_FROM, build, load  # noqa: E402
+from smogbench.config import CITIES, TEST_FROM
+from smogbench.data import load
+from smogbench.features import build
 
 OUT = Path(__file__).with_suffix(".json")
 WEATHER = ["era5_temperature_2m", "era5_inversion_max", "era5_wind_speed_10m", "era5_precipitation"]
@@ -67,9 +67,13 @@ def run(df):
     dow = df["tomorrow_dow"].values
     sat, sun = fit(df, dow)
     fake = (dow + 3) % 7
-    return {"n": len(df), "saturday_pct": pct(sat), "sunday_pct": pct(sun),
-            "sunday_95ci_pct": bootstrap(df, dow),
-            "fake_sunday_pct": pct(fit(df, fake)[1])}
+    return {
+        "n": len(df),
+        "saturday_pct": pct(sat),
+        "sunday_pct": pct(sun),
+        "sunday_95ci_pct": bootstrap(df, dow),
+        "fake_sunday_pct": pct(fit(df, fake)[1]),
+    }
 
 
 def main():
