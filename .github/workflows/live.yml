@@ -1,0 +1,36 @@
+name: live forecast
+
+on:
+  schedule:
+    - cron: "0 15 * * *"   # 20:00 in Almaty and Tashkent, 21:00 in Bishkek
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live
+  cancel-in-progress: false
+
+jobs:
+  forecast:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Publish tomorrow's forecast
+        env:
+          OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
+        run: python scripts/live.py
+      - name: Commit
+        run: |
+          git config user.name "smog-forecast-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add forecasts docs
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "forecast $(date -u +%F)"
+          git push

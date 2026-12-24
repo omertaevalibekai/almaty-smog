@@ -9,7 +9,7 @@ Follow `AGENTS.md`. One hypothesis per run.
 
 1. **Pick.** Choose an `открыта` or `зацепка` row in `hypotheses.md`, or propose a new one if you can say why it is not covered. Prefer hypotheses that could change what a resident should do tomorrow.
 2. **Preregister.** Before touching data, write at the top of `experiments/<id>_<slug>.py` a docstring with: the hypothesis, the exact metric, the success threshold, and the confounders you will control for (at least temperature and season).
-3. **Explore on 2020-2023 only.** Import `load` and `build` from `scripts/evaluate.py` and use rows before `TEST_FROM`.
+3. **Explore on training data only.** Import `load`, `build` and `TEST_FROM` from `scripts/evaluate.py` (add `scripts/` to `sys.path`) and use rows before `TEST_FROM`, for each city in `CITIES`.
 4. **Try to disprove it.** At least two of:
    - the same effect within narrow temperature bins;
    - a shuffled or shifted-by-a-year version of the feature (should give no effect);
