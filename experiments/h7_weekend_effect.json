@@ -1,0 +1,74 @@
+{
+  "almaty": {
+    "train": {
+      "n": 668,
+      "saturday_pct": 7.0,
+      "sunday_pct": 1.7,
+      "sunday_95ci_pct": [
+        -7.5,
+        11.8
+      ],
+      "fake_sunday_pct": -4.7
+    },
+    "test": {
+      "n": 625,
+      "saturday_pct": 2.6,
+      "sunday_pct": 4.8,
+      "sunday_95ci_pct": [
+        -5.0,
+        16.7
+      ],
+      "fake_sunday_pct": -6.4
+    },
+    "success_train": false,
+    "same_sign_test": false
+  },
+  "bishkek": {
+    "train": {
+      "n": 834,
+      "saturday_pct": -2.2,
+      "sunday_pct": -2.5,
+      "sunday_95ci_pct": [
+        -10.5,
+        8.0
+      ],
+      "fake_sunday_pct": 1.0
+    },
+    "test": {
+      "n": 297,
+      "saturday_pct": -2.6,
+      "sunday_pct": 3.6,
+      "sunday_95ci_pct": [
+        -14.4,
+        25.9
+      ],
+      "fake_sunday_pct": -3.9
+    },
+    "success_train": false,
+    "same_sign_test": false
+  },
+  "tashkent": {
+    "train": {
+      "n": 1357,
+      "saturday_pct": -4.8,
+      "sunday_pct": -1.8,
+      "sunday_95ci_pct": [
+        -7.1,
+        3.9
+      ],
+      "fake_sunday_pct": -0.0
+    },
+    "test": {
+      "n": 346,
+      "saturday_pct": 0.2,
+      "sunday_pct": -12.9,
+      "sunday_95ci_pct": [
+        -28.5,
+        4.7
+      ],
+      "fake_sunday_pct": 15.4
+    },
+    "success_train": false,
+    "same_sign_test": true
+  }
+}
