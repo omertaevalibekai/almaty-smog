@@ -175,7 +175,7 @@ def make_snapshot(out: Path, data_dir: Path = DATA_DIR) -> str:
     """Pack data_dir into a reproducible tar.gz with manifest.json. Returns its sha256."""
     m = manifest(data_dir)
     m["created_utc"] = datetime.now(UTC).strftime("%Y-%m-%dT%H:%MZ")
-    (data_dir / "manifest.json").write_text(json.dumps(m, indent=2))
+    (data_dir / "manifest.json").write_text(json.dumps(m, indent=2), encoding="utf-8")
     with tarfile.open(out, "w:gz") as tar:
         for name in ["manifest.json", *m["files"]]:
             info = tar.gettarinfo(data_dir / name, arcname=name)
@@ -187,7 +187,7 @@ def make_snapshot(out: Path, data_dir: Path = DATA_DIR) -> str:
 
 def verify(data_dir: Path = DATA_DIR) -> list[str]:
     """Files whose checksum differs from data_dir/manifest.json (empty list = all good)."""
-    expected = json.loads((data_dir / "manifest.json").read_text())["files"]
+    expected = json.loads((data_dir / "manifest.json").read_text(encoding="utf-8"))["files"]
     return [name for name, h in expected.items() if not (data_dir / name).exists() or sha256(data_dir / name) != h]
 
 

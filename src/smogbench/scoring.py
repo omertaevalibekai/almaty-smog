@@ -100,7 +100,9 @@ def score_model(
 def save(result: dict, predictions: pd.DataFrame, out_dir: Path = RESULTS_DIR):
     (out_dir / "models").mkdir(parents=True, exist_ok=True)
     (out_dir / "predictions").mkdir(parents=True, exist_ok=True)
-    (out_dir / "models" / f"{result['name']}.json").write_text(json.dumps(result, indent=2, ensure_ascii=False))
+    (out_dir / "models" / f"{result['name']}.json").write_text(
+        json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     predictions.to_csv(out_dir / "predictions" / f"{result['name']}.csv", index=False)
 
 
