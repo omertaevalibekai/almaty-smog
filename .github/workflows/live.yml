@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 15 * * *"   # 20:00 in Almaty and Tashkent, 21:00 in Bishkek
   workflow_dispatch:
+    inputs:
+      selftest:
+        description: "Only check the OpenAQ key and observations, publish nothing"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -22,11 +27,18 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Self-test of OpenAQ observations
+        if: ${{ inputs.selftest }}
+        env:
+          OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
+        run: python scripts/live.py --selftest
       - name: Publish tomorrow's forecast
+        if: ${{ !inputs.selftest }}
         env:
           OPENAQ_API_KEY: ${{ secrets.OPENAQ_API_KEY }}
         run: python scripts/live.py
       - name: Commit
+        if: ${{ !inputs.selftest }}
         run: |
           git config user.name "smog-forecast-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

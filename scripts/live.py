@@ -13,6 +13,7 @@ Run: python scripts/live.py
 import html
 import json
 import os
+import sys
 from datetime import datetime, timedelta, timezone
 
 import numpy as np
@@ -174,7 +175,32 @@ img{{max-width:100%;border-radius:10px;border:1px solid #eee;margin:12px 0}}
     (DOCS / "index.html").write_text(page, encoding="utf-8")
 
 
+def selftest():
+    """Check the OpenAQ key and the observation code on yesterday's data. Prints no secrets."""
+    key = os.environ.get("OPENAQ_API_KEY", "")
+    print(f"OPENAQ_API_KEY: {'set, ' + str(len(key)) + ' chars' if key else 'EMPTY or missing'}")
+    if not key:
+        raise SystemExit(1)
+    now = datetime.now(timezone.utc)
+    ok = 0
+    for c, cfg in CITIES.items():
+        day = tomorrow_local(c, now) - timedelta(days=2)
+        try:
+            locs = openaq_get("/locations", key, coordinates=f"{cfg['lat']},{cfg['lon']}",
+                              radius=15000, parameters_id=2, limit=100)
+            v, n = observed_daily(c, cfg, day, key)
+        except requests.HTTPError as e:
+            print(f"{c}: HTTP error {e.response.status_code}")
+            continue
+        print(f"{c} {day}: {len(locs)} PM2.5 locations within 15 km, "
+              f"{n} with a full day, median daily mean = {v if v is None else round(v, 1)}")
+        ok += v is not None
+    print(f"cities with an observation: {ok}/{len(CITIES)}")
+
+
 def main():
+    if "--selftest" in sys.argv:
+        return selftest()
     now = datetime.now(timezone.utc)
     log = pd.read_csv(LOG) if LOG.exists() else pd.DataFrame(columns=COLUMNS)
     for c, cfg in CITIES.items():
