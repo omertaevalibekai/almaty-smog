@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Смог завтра: Алматы, Бишкек, Ташкент</title>
+<style>
+body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#fafaf8;color:#1d1d1f}
+main{max-width:880px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:28px;margin:0 0 6px} p{line-height:1.5;color:#444}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:24px 0}
+.card{background:#fff;border-radius:14px;padding:18px;border:1px solid #e6e6e3}
+.card.bad{border-color:#d1495b;background:#fdf1f0} .card.mid{border-color:#e9a23b;background:#fdf7ec}
+.city{font-weight:600;font-size:18px} .day{color:#777;font-size:13px}
+.value{font-size:40px;font-weight:700;margin-top:8px} .value span{font-size:14px;font-weight:400;color:#777}
+.label{font-weight:600} .raw{color:#777;font-size:13px;margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+th,td{padding:6px 10px;border-bottom:1px solid #eee;text-align:left} th{color:#777;font-weight:500}
+img{max-width:100%;border-radius:10px;border:1px solid #eee;margin:12px 0}
+.note{font-size:13px;color:#777}
+</style></head><body><main>
+<h1>Смог завтра</h1>
+<p>Каждый вечер публикуем прогноз среднесуточного PM2.5 на завтра и больше его не меняем. Через месяц любой сможет проверить, насколько он был точен.
+Прогноз - это глобальная модель CAMS (Copernicus), откалиброванная по историческим замерам датчиков консульств США. Почему калибровка нужна, видно на графике ниже.</p>
+<div class="cards"><div class="card mid"><div class="city">Алматы</div>
+<div class="day">прогноз на 25.12.2026</div>
+<div class="value">42<span> мкг/м³</span></div>
+<div class="label">вредно для чувствительных</div>
+<div class="raw">CAMS без калибровки: 33</div></div><div class="card bad"><div class="city">Бишкек</div>
+<div class="day">прогноз на 25.12.2026</div>
+<div class="value">85<span> мкг/м³</span></div>
+<div class="label">вредно для всех</div>
+<div class="raw">CAMS без калибровки: 28</div></div><div class="card bad"><div class="city">Ташкент</div>
+<div class="day">прогноз на 25.12.2026</div>
+<div class="value">128<span> мкг/м³</span></div>
+<div class="label">вредно для всех</div>
+<div class="raw">CAMS без калибровки: 49</div></div></div>
+<p><b>Счёт попаданий.</b> Проверка по факту ещё не включена: нужен источник свежих замеров (ключ OpenAQ).</p>
+<img src="https://raw.githubusercontent.com/omertaevalibekai/almaty-smog/main/results/dirty_days_caught.png" alt="Доля дней со смогом, предсказанных накануне, в Алматы, Бишкеке и Ташкенте">
+<h2>Журнал прогнозов</h2>
+<table><thead><tr><th>День</th><th>Город</th><th>CAMS</th><th>После калибровки</th><th>Факт</th></tr></thead>
+<tbody><tr><td>25.12.2026</td><td>Алматы</td><td>33</td><td>42</td><td>-</td></tr><tr><td>25.12.2026</td><td>Бишкек</td><td>28</td><td>85</td><td>-</td></tr><tr><td>25.12.2026</td><td>Ташкент</td><td>49</td><td>128</td><td>-</td></tr></tbody></table>
+<p class="note">Шкала: до 35 - приемлемо, 35-55 - вредно для чувствительных, больше 55 - вредно для всех (US AQI, 24 часа).
+Это исследовательский проект, не медицинский совет. Официальные предупреждения: Казгидромет, Кыргызгидромет, Узгидромет.
+Калибровка обучена на данных до 2025-11-12 (Алматы); если CAMS снова изменится, она устареет.
+Код и данные: <a href="https://github.com/omertaevalibekai/almaty-smog">github.com/omertaevalibekai/almaty-smog</a>.
+Обновлено 24.12.2026 10:15 UTC.</p>
+</main></body></html>
