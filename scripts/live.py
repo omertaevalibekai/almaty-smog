@@ -65,6 +65,7 @@ def calibrate(city, value, day):
 
 _last_call = [0.0]
 MAX_SENSORS = 15  # per city and day; the free OpenAQ tier allows ~60 requests a minute
+MIN_STATIONS = 3  # fewer stations = one sensor can be broken; report nothing
 
 
 def openaq_get(path, key, **params):
@@ -110,8 +111,8 @@ def observed_daily(city, cfg, day, key):
         df = df[to_local(city, df["time"]).dt.date == day]
         if len(df) >= 18:
             means.append(float(df["v"].mean()))
-    if not means:
-        return None, 0
+    if len(means) < MIN_STATIONS:
+        return None, len(means)
     return float(np.median(means)), len(means)
 
 
@@ -158,7 +159,7 @@ def render(log):
         track = (f"Проверено дней: {len(checked)}. Дней со смогом: {int(dirty.sum())}, из них предсказано: "
                  f"{int((dirty & said).sum())}. Ложных тревог: {int((~dirty & said).sum())}.")
     else:
-        track = "Проверка по факту ещё не включена: нужен источник свежих замеров (ключ OpenAQ)."
+        track = "Факт появится на следующий день после первого прогноза."
     page = f"""<!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Смог завтра: Алматы, Бишкек, Ташкент</title>
@@ -186,7 +187,8 @@ img{{max-width:100%;border-radius:10px;border:1px solid #eee;margin:12px 0}}
 <h2>Журнал прогнозов</h2>
 <table><thead><tr><th>День</th><th>Город</th><th>CAMS</th><th>После калибровки</th><th>Факт</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table>
-<p class="note">Шкала: до 35 - приемлемо, 35-55 - вредно для чувствительных, больше 55 - вредно для всех (US AQI, 24 часа).
+<p class="note">Факт - медиана среднесуточного PM2.5 по станциям OpenAQ в радиусе 15 км (нужно минимум 3 станции). Сейчас столько живых станций есть только в Алматы; в Бишкеке и Ташкенте факт не публикуется. Это в основном недорогие датчики, а калибровка обучена на датчике консульства США, поэтому сравнение приблизительное.<br>
+Шкала: до 35 - приемлемо, 35-55 - вредно для чувствительных, больше 55 - вредно для всех (US AQI, 24 часа).
 Это исследовательский проект, не медицинский совет. Официальные предупреждения: Казгидромет, Кыргызгидромет, Узгидромет.
 Калибровка обучена на данных до {html.escape(json.loads((ROOT / 'model' / 'cams_qm_almaty.json').read_text())['fitted_on'].split(' .. ')[1])} (Алматы); если CAMS снова изменится, она устареет.
 Код и данные: <a href="https://github.com/omertaevalibekai/almaty-smog">github.com/omertaevalibekai/almaty-smog</a>.
