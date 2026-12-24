@@ -1,0 +1,32 @@
+{
+  "almaty": {
+    "n_train": 276,
+    "n_test": 155,
+    "wet_days_train": 60,
+    "wet_minus_dry_pct_train": -50.8,
+    "placebo_last_year_pct_train": 0.8,
+    "wet_minus_dry_pct_test": -54.1,
+    "success_train": true,
+    "lower_on_test": true
+  },
+  "bishkek": {
+    "n_train": 405,
+    "n_test": 108,
+    "wet_days_train": 109,
+    "wet_minus_dry_pct_train": -31.9,
+    "placebo_last_year_pct_train": 0.5,
+    "wet_minus_dry_pct_test": -17.3,
+    "success_train": true,
+    "lower_on_test": true
+  },
+  "tashkent": {
+    "n_train": 529,
+    "n_test": 132,
+    "wet_days_train": 164,
+    "wet_minus_dry_pct_train": -17.3,
+    "placebo_last_year_pct_train": 1.4,
+    "wet_minus_dry_pct_test": -24.5,
+    "success_train": true,
+    "lower_on_test": true
+  }
+}
