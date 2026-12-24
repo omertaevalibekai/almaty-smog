@@ -1,0 +1,41 @@
+{
+  "almaty": {
+    "n_train": 276,
+    "n_test": 155,
+    "rho_level_train": 0.12,
+    "rho_change_train": 0.09,
+    "rho_level_train_shuffled": 0.05,
+    "rho_level_train_first_half": 0.22,
+    "rho_level_train_second_half": 0.17,
+    "rho_level_test": 0.42,
+    "rho_change_test": 0.14,
+    "success_train": false,
+    "success_test": true
+  },
+  "bishkek": {
+    "n_train": 405,
+    "n_test": 108,
+    "rho_level_train": 0.19,
+    "rho_change_train": 0.13,
+    "rho_level_train_shuffled": -0.07,
+    "rho_level_train_first_half": 0.37,
+    "rho_level_train_second_half": 0.15,
+    "rho_level_test": 0.16,
+    "rho_change_test": 0.21,
+    "success_train": false,
+    "success_test": true
+  },
+  "tashkent": {
+    "n_train": 530,
+    "n_test": 132,
+    "rho_level_train": 0.34,
+    "rho_change_train": 0.09,
+    "rho_level_train_shuffled": -0.03,
+    "rho_level_train_first_half": 0.35,
+    "rho_level_train_second_half": 0.3,
+    "rho_level_test": 0.08,
+    "rho_change_test": 0.05,
+    "success_train": true,
+    "success_test": false
+  }
+}
