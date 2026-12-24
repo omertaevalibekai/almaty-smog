@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or its data snapshot, please cite it as below."
+title: "smogbench: next-day PM2.5 forecasting benchmark for Almaty, Bishkek and Tashkent"
+type: software
+authors:
+  - alias: omertaevalibekai
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+repository-code: "https://github.com/omertaevalibekai/almaty-smog"
+keywords:
+  - air quality
+  - PM2.5
+  - forecasting
+  - benchmark
+  - Central Asia
+  - CAMS
+references:
+  - type: data
+    title: "OpenAQ archive"
+    url: "https://openaq.org"
+  - type: data
+    title: "Open-Meteo: ERA5, ECMWF IFS previous runs, CAMS air quality"
+    url: "https://open-meteo.com"
